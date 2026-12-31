@@ -36,3 +36,14 @@ export const config: SiteConfig = {
     kraz: null, // employment agency register number (Poland)
   },
 };
+
+/**
+ * Shown on the contact page for details still null above, only while draft is
+ * true. Labelled as examples and not clickable, so nobody real gets contacted.
+ */
+export const sampleContact = {
+  phone: '+48 000 000 000',
+  whatsapp: '+48 000 000 000',
+  telegram: '@example',
+  email: 'kontakt@example.com',
+};
