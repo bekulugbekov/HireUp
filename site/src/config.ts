@@ -22,7 +22,7 @@ interface SiteConfig {
 export const config: SiteConfig = {
   /** true: preview banner, hidden from search engines, sample vacancies shown. */
   draft: true,
-  name: 'GoBau',
+  name: 'Baubrig',
   phone: null, // '+48 000 000 000'
   whatsapp: null, // digits only, with country code
   telegram: null, // username without @
