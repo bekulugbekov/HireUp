@@ -1,4 +1,4 @@
-# GouBau: Polsha–Germaniya qurilish ishlari sayti
+# GoBau: Polsha–Germaniya qurilish ishlari sayti
 
 Statik sayt (Astro + Tailwind), besh tilda: `pl`, `ru`, `uz`, `de`, `en`. HireUp ilovasidan mustaqil.
 
