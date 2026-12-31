@@ -19,6 +19,7 @@
       "tasks": [
         "Szpachlowanie i szlifowanie ścian",
         "Malowanie ścian i sufitów wałkiem i natryskiem",
+        "Tapetowanie",
         "Zabezpieczanie podłóg i okien"
       ],
       "requirements": [
@@ -27,6 +28,7 @@
       ],
       "offer": [
         "Umowa o pracę z niemieckim pracodawcą",
+        "Ubezpieczenie zdrowotne i emerytalne w Niemczech",
         "Narzędzia i odzież robocza"
       ]
     },
@@ -36,6 +38,7 @@
       "tasks": [
         "Шпаклёвка и шлифовка стен",
         "Покраска стен и потолков валиком и распылителем",
+        "Поклейка обоев",
         "Защита полов и окон"
       ],
       "requirements": [
@@ -44,6 +47,7 @@
       ],
       "offer": [
         "Трудовой договор с немецким работодателем",
+        "Медицинское и пенсионное страхование в Германии",
         "Инструменты и рабочая одежда"
       ]
     },
@@ -53,6 +57,7 @@
       "tasks": [
         "Devorlarni shpaklyovka qilish va silliqlash",
         "Devor va shiftlarni valik va purkagich bilan boʻyash",
+        "Gulqogʻoz yopishtirish",
         "Pol va derazalarni himoyalash"
       ],
       "requirements": [
@@ -61,6 +66,7 @@
       ],
       "offer": [
         "Germaniyadagi ish beruvchi bilan mehnat shartnomasi",
+        "Germaniyada tibbiy va pensiya sugʻurtasi",
         "Asboblar va ish kiyimi"
       ]
     },
@@ -70,6 +76,7 @@
       "tasks": [
         "Wände spachteln und schleifen",
         "Wände und Decken mit Rolle und Spritzgerät streichen",
+        "Tapezieren",
         "Böden und Fenster abdecken"
       ],
       "requirements": [
@@ -78,6 +85,7 @@
       ],
       "offer": [
         "Arbeitsvertrag mit einem deutschen Arbeitgeber",
+        "Kranken- und Rentenversicherung in Deutschland",
         "Werkzeug und Arbeitskleidung"
       ]
     },
@@ -87,6 +95,7 @@
       "tasks": [
         "Fill and sand walls",
         "Paint walls and ceilings by roller and sprayer",
+        "Hang wallpaper",
         "Cover floors and windows"
       ],
       "requirements": [
@@ -95,6 +104,7 @@
       ],
       "offer": [
         "Employment contract with a German employer",
+        "Health and pension insurance in Germany",
         "Tools and workwear"
       ]
     }
