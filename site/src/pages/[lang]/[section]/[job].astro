@@ -1,0 +1,52 @@
+---
+import Form from '../../../components/Form.astro';
+import Hero from '../../../components/Hero.astro';
+import { config } from '../../../config.ts';
+import Base from '../../../layouts/Base.astro';
+import { dicts, href, langs, slugs } from '../../../i18n/index.ts';
+import { openJobs, pay, startDate } from '../../../lib/jobs.ts';
+
+export async function getStaticPaths() {
+  const jobs = await openJobs();
+  return langs.flatMap((lang) =>
+    jobs.map((job) => ({ params: { lang, section: slugs.jobs[lang], job: job.id }, props: { lang, job } })));
+}
+const { lang, job } = Astro.props;
+const t = dicts[lang];
+const d = job.data;
+const text = d.text[lang];
+const facts = [
+  [t.job.city, d.city], [t.job.start, startDate(job, t)], [t.job.openings, d.openings], [t.job.hours, d.hoursPerWeek],
+  [t.job.housing, t.job.housingValues[d.housing]],
+];
+const lists = [[t.job.tasks, text.tasks], [t.job.requirements, text.requirements], [t.job.offer, text.offer]] as const;
+const list = (items: string[]) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
+// Google Jobs listing data, for real vacancies only.
+const jsonLd = !d.sample && {
+  '@context': 'https://schema.org', '@type': 'JobPosting', title: text.title, inLanguage: lang,
+  description: `<p>${text.summary}</p>` + lists.map(([h, items]) => `<p>${h}</p>${list(items)}`).join(''),
+  datePosted: d.datePosted, validThrough: d.validThrough, employmentType: 'FULL_TIME', totalJobOpenings: d.openings,
+  hiringOrganization: { '@type': 'Organization', name: config.company.legalName ?? config.name },
+  jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: d.city, addressCountry: 'DE' } },
+  baseSalary: { '@type': 'MonetaryAmount', currency: 'EUR', value: { '@type': 'QuantitativeValue', minValue: d.pay.min, maxValue: d.pay.max, unitText: 'HOUR' } },
+};
+---
+<Base lang={lang} section="jobs" job={job.id} title={`${text.title}, ${d.city}`} desc={text.summary}>
+  {jsonLd && <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
+  <Hero h1={text.title} lead={text.summary} paint="jobs">
+    <p class="mt-6"><strong class="text-3xl font-extrabold tracking-tight">{pay(job, lang)}</strong> {t.job.perHour}</p>
+    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a href="#form" class="btn bg-ink text-white hover:bg-employers">{t.job.apply}</a>
+      {d.sample && <span class="font-bold">{t.job.sample}</span>}
+    </div>
+  </Hero>
+  <div class="shell mt-10 grid gap-12 lg:grid-cols-[1fr_2fr]">
+    <dl>{facts.map(([label, value]) => <div class="border-b border-line py-3"><dt class="text-muted">{label}</dt><dd class="text-lg font-bold">{value}</dd></div>)}</dl>
+    <div class="space-y-10">
+      {lists.map(([h, items]) => <section><h2>{h}</h2><ul class="mt-3 list-disc space-y-1.5 pl-5 text-lg/relaxed">{items.map((i) => <li>{i}</li>)}</ul></section>)}
+      <p class="text-lg/relaxed"><strong class="font-extrabold">{t.jobs.freeH}.</strong> {t.jobs.freeP}</p>
+      <a href={href(lang, 'jobs')} class="inline-block py-2 font-bold underline underline-offset-4">{t.job.back}</a>
+    </div>
+  </div>
+  <Form type="worker" lang={lang} h={t.job.apply} p={text.title + ', ' + d.city} job={job.id} />
+</Base>

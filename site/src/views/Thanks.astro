@@ -1,0 +1,7 @@
+---
+import Hero from '../components/Hero.astro';
+import { dicts, href, type Lang } from '../i18n/index.ts';
+const { lang } = Astro.props as { lang: Lang };
+const t = dicts[lang].thanks;
+---
+<Hero h1={t.h1} lead={t.lead} paint="crew"><a href={href(lang)} class="btn mt-8 bg-white text-ink hover:bg-jobs">{t.back}</a></Hero>

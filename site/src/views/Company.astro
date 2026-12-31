@@ -1,0 +1,19 @@
+---
+import { config } from '../config.ts';
+import { dicts, type Lang } from '../i18n/index.ts';
+const { lang } = Astro.props as { lang: Lang };
+const t = dicts[lang].company;
+const c = config.company;
+const rows = [
+  [t.legalName, c.legalName], [t.address, c.address], [t.representative, c.representative], [t.phone, config.phone],
+  [t.email, config.email], [t.taxId, c.taxId], [t.register, c.register], [t.kraz, c.kraz],
+];
+---
+<div class="shell pt-12">
+  <h1>{t.h1}</h1>
+  <dl class="mt-10 max-w-3xl">
+    {rows.map(([label, value]) => (
+      <div class="grid gap-x-8 border-b border-line py-3.5 sm:grid-cols-2"><dt class="text-muted">{label}</dt><dd class:list={value ? 'font-semibold' : 'text-muted italic'}>{value ?? t.missing}</dd></div>
+    ))}
+  </dl>
+</div>

@@ -1,0 +1,17 @@
+---
+import Form from '../components/Form.astro';
+import Hero from '../components/Hero.astro';
+import Steps from '../components/Steps.astro';
+import Works from '../components/Works.astro';
+import { dicts, href, type Lang } from '../i18n/index.ts';
+const { lang } = Astro.props as { lang: Lang };
+const t = dicts[lang].crew;
+---
+<Hero h1={t.h1} lead={t.lead} paint="crew"><a href="#form" class="btn mt-8 bg-white text-ink hover:bg-jobs">{t.formH}</a></Hero>
+<Works h={t.worksH} items={t.works} />
+<Steps h={t.stepsH} steps={t.steps} />
+<section class="shell mt-20 grid gap-4 lg:grid-cols-[1fr_2fr] lg:gap-8">
+  <h2>{t.diffH}</h2>
+  <div><p class="max-w-2xl text-lg/relaxed">{t.diffP}</p><a href={href(lang, 'employers')} class="mt-3 inline-block py-2 font-bold underline underline-offset-4">{t.diffCta}</a></div>
+</section>
+<Form type="crew" lang={lang} h={t.formH} p={t.formP} />

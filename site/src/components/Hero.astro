@@ -1,0 +1,17 @@
+---
+interface Props { h1: string; lead?: string; paint: 'employers' | 'jobs' | 'crew' | 'plain' }
+const { h1, lead, paint } = Astro.props;
+const passes = [82, 46, 100, 64, 28, 74, 52, 92, 36, 60];
+---
+<section class={`paint-${paint}`}>
+  <div class="paint">
+    <div class="shell pt-12 pb-6 sm:pt-20 sm:pb-8">
+      <h1 class="max-w-4xl">{h1}</h1>
+      {lead && <p class="mt-6 max-w-2xl text-lg/relaxed sm:text-xl/relaxed">{lead}</p>}
+      <slot />
+    </div>
+  </div>
+  <div class="passes" aria-hidden="true">
+    {passes.map((h, i) => <span style={`--h:${h}%;--i:${i}`} />)}
+  </div>
+</section>

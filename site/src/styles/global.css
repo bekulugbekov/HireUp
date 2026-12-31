@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/onest';
+
+@theme {
+  --font-sans: 'Onest Variable', system-ui, sans-serif;
+  --color-plaster: #f1f4f6;
+  --color-ink: #16222e;
+  --color-muted: #51606e;
+  --color-line: #cbd4db;
+  /* Paint: each side of the business keeps one colour throughout. */
+  --color-employers: #1b4b9b;
+  --color-jobs: #ffc72e;
+  --color-crew: #0f6b5c;
+}
+
+@layer base {
+  html { scroll-padding-top: 1.5rem; }
+  body { @apply bg-plaster text-ink antialiased; }
+  h1, h2, h3 { @apply font-extrabold tracking-tight text-balance wrap-break-word; hyphens: auto; }
+  h1 { @apply text-[clamp(1.625rem,8vw,2.25rem)]/[1.1] sm:text-5xl/[1.05] lg:text-6xl/[1.02]; }
+  h2 { @apply text-2xl/tight sm:text-3xl/tight; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+}
+
+@utility shell { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+@utility btn {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-sm px-6 py-3 font-bold no-underline transition-colors;
+}
+@utility field {
+  @apply mt-1.5 block min-h-12 w-full rounded-sm border border-muted bg-white px-3 py-2.5 text-base text-ink;
+}
+
+/* A wall part-way through painting: each stripe is one pass of the roller. */
+.paint { background: var(--paint); color: var(--on-paint); }
+.paint-employers { --paint: var(--color-employers); --on-paint: #fff; }
+.paint-jobs { --paint: var(--color-jobs); --on-paint: var(--color-ink); }
+.paint-crew { --paint: var(--color-crew); --on-paint: #fff; }
+.paint-plain { --paint: var(--color-ink); --on-paint: #fff; }
+.passes { display: flex; height: 5.5rem; pointer-events: none; margin-top: -1px; }
+.passes span {
+  flex: 1; height: var(--h); background: var(--paint);
+  border-radius: 0 0 3px 3px; transform-origin: top;
+}
+@media (max-width: 40rem) { .passes { height: 3.5rem; } .passes span:nth-child(n + 7) { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .passes span { animation: roll 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(var(--i) * 70ms); }
+  @keyframes roll { from { transform: scaleY(0); } }
+}

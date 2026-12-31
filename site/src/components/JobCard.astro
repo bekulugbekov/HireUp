@@ -1,0 +1,25 @@
+---
+import { dicts, href, type Lang } from '../i18n/index.ts';
+import { pay, startDate, type Job } from '../lib/jobs.ts';
+interface Props { job: Job; lang: Lang }
+const { job, lang } = Astro.props;
+const t = dicts[lang];
+const d = job.data;
+---
+<li class="group relative flex flex-col bg-white shadow-sm focus-within:outline-3">
+  <div class="paint-jobs">
+    <div class="paint flex items-start justify-between gap-4 px-6 pt-6 pb-8">
+      <p><span class="text-3xl font-extrabold tracking-tight">{pay(job, lang)}</span><br />{t.job.perHour}</p>
+      {d.sample && <span class="bg-ink px-2 py-1 text-sm font-bold text-white">{t.job.sample}</span>}
+    </div>
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="text-xl/snug"><a href={href(lang, 'jobs', job.id)} class="underline-offset-4 group-hover:underline after:absolute after:inset-0">{d.text[lang].title}</a></h3>
+    <p class="mt-2 text-muted">{d.text[lang].summary}</p>
+    <dl class="mt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+      <dt class="text-muted">{t.job.city}</dt><dd class="font-semibold">{d.city}</dd>
+      <dt class="text-muted">{t.job.start}</dt><dd class="font-semibold">{startDate(job, t)}</dd>
+      <dt class="text-muted">{t.job.housing}</dt><dd class="font-semibold">{t.job.housingValues[d.housing]}</dd>
+    </dl>
+  </div>
+</li>

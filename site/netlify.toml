@@ -1,0 +1,47 @@
+# Separate Netlify site from the HireUp app: set its base directory to "site".
+[build]
+  command = "npm test && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Send visitors from / to their browser's language. The page at / is a plain
+# language chooser for everyone else.
+[[redirects]]
+  from = "/"
+  to = "/pl/"
+  status = 302
+  force = true
+  conditions = { Language = ["pl"] }
+[[redirects]]
+  from = "/"
+  to = "/ru/"
+  status = 302
+  force = true
+  conditions = { Language = ["ru"] }
+[[redirects]]
+  from = "/"
+  to = "/uz/"
+  status = 302
+  force = true
+  conditions = { Language = ["uz"] }
+[[redirects]]
+  from = "/"
+  to = "/de/"
+  status = 302
+  force = true
+  conditions = { Language = ["de"] }
+[[redirects]]
+  from = "/"
+  to = "/en/"
+  status = 302
+  force = true
+  conditions = { Language = ["en"] }
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"

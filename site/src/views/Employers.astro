@@ -1,0 +1,14 @@
+---
+import Form from '../components/Form.astro';
+import Hero from '../components/Hero.astro';
+import Steps from '../components/Steps.astro';
+import Works from '../components/Works.astro';
+import { dicts, type Lang } from '../i18n/index.ts';
+const { lang } = Astro.props as { lang: Lang };
+const t = dicts[lang].employers;
+---
+<Hero h1={t.h1} lead={t.lead} paint="employers"><a href="#form" class="btn mt-8 bg-white text-ink hover:bg-jobs">{t.formH}</a></Hero>
+<Steps h={t.stepsH} steps={t.steps} />
+<Works h={t.tradesH} items={t.trades} />
+<section class="shell mt-20 grid gap-4 lg:grid-cols-[1fr_2fr] lg:gap-8"><h2>{t.feeH}</h2><p class="max-w-2xl text-lg/relaxed">{t.feeP}</p></section>
+<Form type="employer" lang={lang} h={t.formH} p={t.formP} />

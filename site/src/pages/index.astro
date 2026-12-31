@@ -1,0 +1,26 @@
+---
+import '../styles/global.css';
+import { config } from '../config.ts';
+import { dicts, href, langNames, langs } from '../i18n/index.ts';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{config.name}</title>
+    {config.draft && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(href(l), Astro.site).href} />)}
+  </head>
+  <body>
+    <main class="shell py-16">
+      <h1>{config.name}</h1>
+      <ul class="mt-10 max-w-3xl">
+        {langs.map((l) => (
+          <li class="border-b border-line"><a href={href(l)} lang={l} class="block py-5 underline-offset-4 hover:underline"><span class="text-2xl font-extrabold">{langNames[l]}</span><br /><span class="text-muted">{dicts[l].home.title}</span></a></li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>

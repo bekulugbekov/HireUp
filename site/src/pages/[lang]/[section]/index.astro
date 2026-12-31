@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Company from '../../../views/Company.astro';
+import Contact from '../../../views/Contact.astro';
+import Crew from '../../../views/Crew.astro';
+import Employers from '../../../views/Employers.astro';
+import Jobs from '../../../views/Jobs.astro';
+import Privacy from '../../../views/Privacy.astro';
+import Thanks from '../../../views/Thanks.astro';
+import { dicts, langs, sections, slugs } from '../../../i18n/index.ts';
+
+export const getStaticPaths = () =>
+  langs.flatMap((lang) => sections.map((key) => ({ params: { lang, section: slugs[key][lang] }, props: { lang, key } })));
+
+const { lang, key } = Astro.props;
+const View = { employers: Employers, jobs: Jobs, crew: Crew, contact: Contact, privacy: Privacy, company: Company, thanks: Thanks }[key];
+const text: { title: string; desc?: string } = dicts[lang][key];
+---
+<Base lang={lang} section={key} title={text.title} desc={text.desc} noindex={key === 'thanks'}><View lang={lang} /></Base>

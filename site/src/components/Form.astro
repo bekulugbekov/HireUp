@@ -1,0 +1,74 @@
+---
+/**
+ * Netlify Forms picks these up from the built HTML. Field names and option
+ * values stay the same in every language, so submissions land in one list.
+ */
+import { dicts, href, type Lang } from '../i18n/index.ts';
+interface Props { type: 'employer' | 'worker' | 'crew' | 'contact'; lang: Lang; h: string; p?: string; job?: string }
+const { type, lang, h, p, job } = Astro.props;
+const t = dicts[lang];
+const f = t.form;
+
+interface Field { name: string; label: string; kind?: 'email' | 'tel' | 'number' | 'date' | 'textarea'; optional?: boolean; options?: Record<string, string>; auto?: string; help?: string; wide?: boolean }
+const name: Field = { name: 'name', label: f.name, auto: 'name' };
+const email: Field = { name: 'email', label: f.email, kind: 'email', auto: 'email' };
+const phone: Field = { name: 'phone', label: f.phone, kind: 'tel', auto: 'tel' };
+const city: Field = { name: 'city', label: f.city };
+const trade: Field = { name: 'trade', label: f.trade, options: f.trades };
+const area = (label: string, optional = false): Field => ({ name: 'message', label, kind: 'textarea', optional, wide: true });
+
+const fields: Record<Props['type'], Field[]> = {
+  employer: [
+    { name: 'company', label: f.company, auto: 'organization' }, name, email, { ...phone, optional: true }, city, trade,
+    { name: 'workers', label: f.workers, kind: 'number' }, { name: 'start', label: f.start, kind: 'date', optional: true }, area(f.details, true),
+  ],
+  worker: [
+    name, phone,
+    { name: 'messenger', label: f.messenger, options: { phone: f.call, whatsapp: 'WhatsApp', telegram: 'Telegram', viber: 'Viber' } },
+    trade, { name: 'experience', label: f.experience, options: f.experiences }, { name: 'german', label: f.german, options: f.germans },
+    { name: 'right-to-work', label: f.right, options: f.rights, help: f.rightHelp, wide: true },
+    { name: 'available', label: f.available, kind: 'date', optional: true }, area(f.aboutYou, true),
+  ],
+  crew: [
+    name, { name: 'company', label: f.company, auto: 'organization', optional: true }, email, { ...phone, optional: true }, city,
+    { name: 'area', label: f.area, kind: 'number', optional: true }, { name: 'start', label: f.start, kind: 'date', optional: true }, area(f.details),
+  ],
+  contact: [name, { name: 'reply-to', label: f.reply }, area(f.message)],
+};
+const id = (field: string) => `f-${field}`;
+---
+<section class="shell mt-20" id="form">
+  <div class="grid gap-8 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-[1fr_2fr]">
+    <div>
+      <h2>{h}</h2>
+      {p && <p class="mt-3 text-muted">{p}</p>}
+    </div>
+    <form name={type} method="POST" action={href(lang, 'thanks')} data-netlify="true" netlify-honeypot="website" class="grid gap-5 sm:grid-cols-2">
+      <input type="hidden" name="form-name" value={type} />
+      <input type="hidden" name="language" value={lang} />
+      {type === 'worker' && <input type="hidden" name="job" value={job ?? 'general'} />}
+      <p hidden><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+      {fields[type].map((x) => (
+        <div class:list={['flex flex-col justify-end', x.wide && 'sm:col-span-2']}>
+          <label for={id(x.name)} class="font-semibold">{x.label}{x.optional && <span class="font-normal text-muted"> ({f.optional})</span>}</label>
+          {x.help && <p id={`${id(x.name)}-help`} class="mt-1 text-muted">{x.help}</p>}
+          {x.options ? (
+            <select id={id(x.name)} name={x.name} required={!x.optional} aria-describedby={x.help && `${id(x.name)}-help`} class="field">
+              <option value="">{f.choose}</option>
+              {Object.entries(x.options).map(([value, label]) => <option value={value}>{label}</option>)}
+            </select>
+          ) : x.kind === 'textarea' ? (
+            <textarea id={id(x.name)} name={x.name} rows="5" maxlength="3000" required={!x.optional} class="field" />
+          ) : (
+            <input id={id(x.name)} name={x.name} type={x.kind ?? 'text'} min={x.kind === 'number' ? 1 : undefined} required={!x.optional} autocomplete={x.auto} class="field" />
+          )}
+        </div>
+      ))}
+      <div class="flex items-start gap-3 sm:col-span-2">
+        <input id="f-consent" type="checkbox" name="consent" value="yes" required class="mt-1 size-5 shrink-0 accent-ink" />
+        <p><label for="f-consent">{type === 'worker' ? f.consentWorker : f.consent}</label> <a href={href(lang, 'privacy')} class="underline underline-offset-4">{f.privacyLink}</a></p>
+      </div>
+      <div class="sm:col-span-2"><button class="btn w-full bg-ink text-white hover:bg-employers sm:w-auto">{f.submit[type]}</button></div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import Form from '../components/Form.astro';
+import Hero from '../components/Hero.astro';
+import JobCard from '../components/JobCard.astro';
+import { dicts, type Lang } from '../i18n/index.ts';
+import { openJobs } from '../lib/jobs.ts';
+const { lang } = Astro.props as { lang: Lang };
+const t = dicts[lang].jobs;
+const jobs = await openJobs();
+---
+<Hero h1={t.h1} lead={t.lead} paint="jobs" />
+<section class="shell mt-10">
+  <p class="max-w-3xl text-lg/relaxed"><strong class="font-extrabold">{t.freeH}.</strong> {t.freeP}</p>
+  {jobs.length ? (
+    <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:gap-8">{jobs.map((job) => <JobCard job={job} lang={lang} />)}</ul>
+  ) : <p class="mt-10 text-lg">{t.empty}</p>}
+</section>
+<Form type="worker" lang={lang} h={t.generalH} p={t.generalP} />

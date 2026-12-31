@@ -1,0 +1,20 @@
+---
+import '../styles/global.css';
+import { config } from '../config.ts';
+import { dicts, href, langs } from '../i18n/index.ts';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" /><title>404 | {config.name}</title>
+  </head>
+  <body>
+    <main class="shell py-16">
+      <h1>404</h1>
+      <ul class="mt-8 space-y-3 text-lg">
+        {langs.map((l) => <li lang={l}>{dicts[l].ui.notFound}. <a href={href(l)} class="font-bold underline underline-offset-4">{dicts[l].ui.home}</a></li>)}
+      </ul>
+    </main>
+  </body>
+</html>

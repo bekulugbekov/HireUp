@@ -1,0 +1,9 @@
+---
+import { dicts, type Lang } from '../i18n/index.ts';
+const { lang } = Astro.props as { lang: Lang };
+const t = dicts[lang].privacy;
+---
+<div class="shell pt-12">
+  <h1>{t.h1}</h1>
+  {t.sections.map((s) => <section class="mt-10 max-w-2xl"><h2 class="text-xl sm:text-2xl">{s.h}</h2><p class="mt-2 text-lg/relaxed">{s.p}</p></section>)}
+</div>

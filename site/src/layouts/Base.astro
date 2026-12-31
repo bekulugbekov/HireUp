@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import { config } from '../config.ts';
+import { dicts, href, langNames, langs, type Lang, type Section } from '../i18n/index.ts';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  desc?: string;
+  section?: Section;
+  job?: string;
+  noindex?: boolean;
+}
+const { lang, title, desc, section, job, noindex = false } = Astro.props;
+const t = dicts[lang];
+const nav = ['employers', 'jobs', 'crew', 'contact'] as const;
+const abs = (path: string) => new URL(path, Astro.site).href;
+const hidden = noindex || config.draft;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{section ? `${title} | ${config.name}` : `${config.name}: ${title}`}</title>
+    {desc && <meta name="description" content={desc} />}
+    {hidden && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={abs(href(lang, section, job))} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={abs(href(l, section, job))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(section ? href('en', section, job) : '/')} />
+    <meta property="og:title" content={title} />
+    {desc && <meta property="og:description" content={desc} />}
+    <meta property="og:locale" content={lang} />
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-white focus:p-3">{t.ui.skip}</a>
+    {config.draft && <p class="bg-ink px-5 py-2 text-center text-sm text-white">{t.ui.draft}</p>}
+    <header class="shell flex flex-wrap items-center gap-x-8 gap-y-1 py-4">
+      <a href={href(lang)} class="mr-auto flex items-center gap-2.5 text-xl font-extrabold tracking-tight">
+        <img src="/favicon.svg" alt="" width="28" height="28" />{config.name}
+      </a>
+      <nav aria-label={t.ui.language} class="flex text-sm font-semibold lg:order-last">
+        {langs.map((l) => (
+          <a href={href(l, section, job)} lang={l} hreflang={l} aria-label={langNames[l]} aria-current={l === lang ? 'page' : undefined}
+            class="px-2 py-3 text-muted uppercase underline-offset-4 hover:underline aria-[current]:text-ink aria-[current]:underline aria-[current]:decoration-2">{l}</a>
+        ))}
+      </nav>
+      <nav aria-label={t.ui.menu} class="-mx-1 flex w-full flex-wrap gap-x-4 font-semibold lg:mx-0 lg:w-auto lg:gap-x-6">
+        {nav.map((key) => (
+          <a href={href(lang, key)} aria-current={key === section ? 'page' : undefined}
+            class="px-1 py-2 underline-offset-4 hover:underline aria-[current]:underline aria-[current]:decoration-2">{t.nav[key]}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main" class="flex-1"><slot /></main>
+    <footer class="mt-24 bg-ink text-white">
+      <div class="shell flex flex-wrap items-start justify-between gap-x-12 gap-y-6 py-10">
+        <div>
+          <p class="font-extrabold">{config.name}</p>
+          <p class="mt-1 max-w-sm text-white/75">{t.ui.footer}</p>
+          {config.company.kraz && <p class="mt-1 text-white/75">KRAZ {config.company.kraz}</p>}
+        </div>
+        <nav class="flex flex-wrap gap-x-6" aria-label={t.nav.company}>
+          {(['contact', 'privacy', 'company'] as const).map((key) => (
+            <a href={href(lang, key)} class="py-2 underline-offset-4 hover:underline">{t.nav[key]}</a>
+          ))}
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

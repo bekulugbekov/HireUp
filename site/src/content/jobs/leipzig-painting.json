@@ -1,0 +1,102 @@
+{
+  "sample": true,
+  "datePosted": "2026-12-31",
+  "validThrough": "2027-03-31",
+  "trade": "painting",
+  "city": "Leipzig",
+  "start": "2027-02-01",
+  "openings": 3,
+  "hoursPerWeek": 40,
+  "pay": {
+    "min": 17,
+    "max": 19.5
+  },
+  "housing": "provided",
+  "text": {
+    "pl": {
+      "title": "Prace malarskie w budynkach mieszkalnych",
+      "summary": "Malowanie mieszkań i klatek schodowych w remontowanych budynkach.",
+      "tasks": [
+        "Szpachlowanie i szlifowanie ścian",
+        "Malowanie ścian i sufitów wałkiem i natryskiem",
+        "Zabezpieczanie podłóg i okien"
+      ],
+      "requirements": [
+        "Doświadczenie w malowaniu wnętrz",
+        "Prawo do pracy w Niemczech"
+      ],
+      "offer": [
+        "Umowa o pracę z niemieckim pracodawcą",
+        "Narzędzia i odzież robocza"
+      ]
+    },
+    "ru": {
+      "title": "Малярные работы в жилых домах",
+      "summary": "Покраска квартир и подъездов в домах после ремонта.",
+      "tasks": [
+        "Шпаклёвка и шлифовка стен",
+        "Покраска стен и потолков валиком и распылителем",
+        "Защита полов и окон"
+      ],
+      "requirements": [
+        "Опыт внутренней покраски",
+        "Право на работу в Германии"
+      ],
+      "offer": [
+        "Трудовой договор с немецким работодателем",
+        "Инструменты и рабочая одежда"
+      ]
+    },
+    "uz": {
+      "title": "Turar joy binolarida boʻyoq ishlari",
+      "summary": "Taʼmirlanayotgan binolarda kvartira va yoʻlaklarni boʻyash.",
+      "tasks": [
+        "Devorlarni shpaklyovka qilish va silliqlash",
+        "Devor va shiftlarni valik va purkagich bilan boʻyash",
+        "Pol va derazalarni himoyalash"
+      ],
+      "requirements": [
+        "Ichki boʻyoq ishlarida tajriba",
+        "Germaniyada ishlash huquqi"
+      ],
+      "offer": [
+        "Germaniyadagi ish beruvchi bilan mehnat shartnomasi",
+        "Asboblar va ish kiyimi"
+      ]
+    },
+    "de": {
+      "title": "Malerarbeiten in Wohngebäuden (m/w/d)",
+      "summary": "Anstrich von Wohnungen und Treppenhäusern in sanierten Gebäuden.",
+      "tasks": [
+        "Wände spachteln und schleifen",
+        "Wände und Decken mit Rolle und Spritzgerät streichen",
+        "Böden und Fenster abdecken"
+      ],
+      "requirements": [
+        "Erfahrung mit Innenanstrich",
+        "Arbeitserlaubnis für Deutschland"
+      ],
+      "offer": [
+        "Arbeitsvertrag mit einem deutschen Arbeitgeber",
+        "Werkzeug und Arbeitskleidung"
+      ]
+    },
+    "en": {
+      "title": "Interior painting in residential buildings",
+      "summary": "Painting flats and stairwells in buildings under renovation.",
+      "tasks": [
+        "Fill and sand walls",
+        "Paint walls and ceilings by roller and sprayer",
+        "Cover floors and windows"
+      ],
+      "requirements": [
+        "Experience in interior painting",
+        "The right to work in Germany"
+      ],
+      "offer": [
+        "Employment contract with a German employer",
+        "Tools and workwear"
+      ]
+    }
+  }
+}

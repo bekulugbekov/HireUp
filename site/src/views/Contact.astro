@@ -1,0 +1,22 @@
+---
+import Form from '../components/Form.astro';
+import Hero from '../components/Hero.astro';
+import { config } from '../config.ts';
+import { dicts, type Lang } from '../i18n/index.ts';
+const { lang } = Astro.props as { lang: Lang };
+const t = dicts[lang].contact;
+const { phone, whatsapp, telegram, email } = config;
+const ways = [
+  phone && { label: t.phone, text: phone, url: `tel:${phone.replace(/[^+\d]/g, '')}` },
+  whatsapp && { label: 'WhatsApp', text: `+${whatsapp}`, url: `https://wa.me/${whatsapp}` },
+  telegram && { label: 'Telegram', text: `@${telegram}`, url: `https://t.me/${telegram}` },
+  email && { label: t.email, text: email, url: `mailto:${email}` },
+].filter((w) => !!w);
+---
+<Hero h1={t.h1} lead={t.lead} paint="plain" />
+{ways.length > 0 && (
+  <dl class="shell mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {ways.map((w) => <div><dt class="text-muted">{w.label}</dt><dd><a href={w.url} class="inline-block py-1 text-lg font-bold break-all underline underline-offset-4">{w.text}</a></dd></div>)}
+  </dl>
+)}
+<Form type="contact" lang={lang} h={t.formH} p={t.formP} />

@@ -1,0 +1,107 @@
+{
+  "sample": true,
+  "datePosted": "2026-12-30",
+  "validThrough": "2027-03-31",
+  "trade": "renovation",
+  "city": "Hannover",
+  "start": null,
+  "openings": 2,
+  "hoursPerWeek": 40,
+  "pay": {
+    "min": 18,
+    "max": 21
+  },
+  "housing": "help",
+  "text": {
+    "pl": {
+      "title": "Prace remontowe w mieszkaniach",
+      "summary": "Odświeżanie mieszkań między najmami: ściany, podłogi, drobne naprawy.",
+      "tasks": [
+        "Montaż płyt gipsowo-kartonowych",
+        "Układanie paneli i listew",
+        "Malowanie i drobne naprawy"
+      ],
+      "requirements": [
+        "Doświadczenie w co najmniej dwóch z tych prac",
+        "Podstawowy niemiecki lub polski",
+        "Prawo do pracy w Niemczech"
+      ],
+      "offer": [
+        "Umowa o pracę z niemieckim pracodawcą",
+        "Dojazd z bazy na budowę"
+      ]
+    },
+    "ru": {
+      "title": "Ремонтные работы в квартирах",
+      "summary": "Обновление квартир между арендаторами: стены, полы, мелкий ремонт.",
+      "tasks": [
+        "Монтаж гипсокартона",
+        "Укладка ламината и плинтусов",
+        "Покраска и мелкий ремонт"
+      ],
+      "requirements": [
+        "Опыт как минимум в двух из этих работ",
+        "Базовый немецкий или польский язык",
+        "Право на работу в Германии"
+      ],
+      "offer": [
+        "Трудовой договор с немецким работодателем",
+        "Транспорт от базы до объекта"
+      ]
+    },
+    "uz": {
+      "title": "Kvartiralarda taʼmirlash ishlari",
+      "summary": "Ijarachilar almashganda kvartirani yangilash: devor, pol, mayda taʼmir.",
+      "tasks": [
+        "Gipsokarton oʻrnatish",
+        "Laminat va plintus yotqizish",
+        "Boʻyash va mayda taʼmir"
+      ],
+      "requirements": [
+        "Shu ishlardan kamida ikkitasida tajriba",
+        "Boshlangʻich nemis yoki polyak tili",
+        "Germaniyada ishlash huquqi"
+      ],
+      "offer": [
+        "Germaniyadagi ish beruvchi bilan mehnat shartnomasi",
+        "Bazadan obyektgacha transport"
+      ]
+    },
+    "de": {
+      "title": "Renovierungsarbeiten in Wohnungen (m/w/d)",
+      "summary": "Wohnungen beim Mieterwechsel auffrischen: Wände, Böden, kleine Reparaturen.",
+      "tasks": [
+        "Gipskartonplatten montieren",
+        "Laminat und Sockelleisten verlegen",
+        "Streichen und kleine Reparaturen"
+      ],
+      "requirements": [
+        "Erfahrung in mindestens zwei dieser Arbeiten",
+        "Grundkenntnisse in Deutsch oder Polnisch",
+        "Arbeitserlaubnis für Deutschland"
+      ],
+      "offer": [
+        "Arbeitsvertrag mit einem deutschen Arbeitgeber",
+        "Fahrt vom Betrieb zur Baustelle"
+      ]
+    },
+    "en": {
+      "title": "Renovation work in flats",
+      "summary": "Refreshing flats between tenants: walls, floors and small repairs.",
+      "tasks": [
+        "Install drywall",
+        "Lay laminate and skirting",
+        "Paint and do small repairs"
+      ],
+      "requirements": [
+        "Experience in at least two of these",
+        "Basic German or Polish",
+        "The right to work in Germany"
+      ],
+      "offer": [
+        "Employment contract with a German employer",
+        "Transport from the depot to the site"
+      ]
+    }
+  }
+}
