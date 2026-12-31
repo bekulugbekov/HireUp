@@ -72,3 +72,31 @@ const id = (field: string) => `f-${field}`;
     </form>
   </div>
 </section>
+
+<script>
+  // Netlify keeps one success page per form name, so a plain submit would show
+  // the same language to everyone. Send the form, then open our own page.
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[method="POST" i]')) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = form.querySelector('button')!;
+      button.disabled = true;
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams([...new FormData(form)].map(([k, v]) => [k, String(v)])),
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        location.assign(form.action);
+      } catch {
+        button.disabled = false;
+        form.submit(); // let the browser send it and show any error itself
+      }
+    });
+  }
+  // Coming back with the Back button restores the page with the button disabled.
+  addEventListener('pageshow', () => {
+    for (const button of document.querySelectorAll<HTMLButtonElement>('form button')) button.disabled = false;
+  });
+</script>
